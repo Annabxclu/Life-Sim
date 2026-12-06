@@ -96,6 +96,57 @@ input,select{font:inherit;font-weight:700;padding:10px;border:2px solid var(--li
 .tcard{flex:0 0 auto;min-width:96px;max-width:132px;background:var(--card);border-radius:14px;padding:8px;text-align:center;cursor:pointer;box-shadow:0 1px 0 var(--line),0 3px 10px var(--shadow)}
 .tcard.root{outline:2px solid var(--acc)}
 .tcard.dead{opacity:.6}
+.vtog{display:flex;background:var(--card);border-radius:12px;overflow:hidden;margin:8px 0 4px;box-shadow:0 1px 0 var(--line)}
+.vtog button{flex:1;border:0;background:none;padding:8px 0;font:inherit;font-size:13px;font-weight:800;color:var(--mut);cursor:pointer}
+.vtog button.on{background:var(--acc2);color:var(--acc2i)}
+.h2d{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#8a8078;padding:8px;border-radius:16px;box-shadow:inset 0 0 0 3px #6f665e;overflow:hidden}
+html[data-theme=dark] .h2d{background:#3b3640;box-shadow:inset 0 0 0 3px #2b2730}
+.h2d.moving{box-shadow:inset 0 0 0 3px var(--warn)}
+.r2d{background:#fffaf3;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #5e554d}
+html[data-theme=dark] .r2d{background:#2a2732;box-shadow:0 0 0 3px #1d1b22}
+.r2dh{font-size:11px;font-weight:900;padding:3px 6px;background:rgba(255,255,255,.75);color:#3a3440;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=dark] .r2dh{background:rgba(0,0,0,.35);color:#ecebf3}
+.r2df{position:relative;aspect-ratio:6/5;background-color:var(--floor);background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:calc(100%/6) calc(100%/5);cursor:pointer}
+html[data-theme=dark] .r2df{filter:brightness(.62) saturate(.9)}
+.it2d{position:absolute;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,4.6vw,24px);cursor:pointer;line-height:1;border-radius:8px;transition:transform .15s}
+.it2d:active{transform:scale(1.15)}
+.it2d.off{filter:grayscale(1) opacity(.55)}
+.it2d.sel{outline:3px dashed var(--warn);background:rgba(233,162,59,.25);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.it2d .fix{position:absolute;right:-2px;bottom:-2px;font-size:11px}
+.simlayer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sim2d{position:absolute;transform:translate(-50%,-78%);transition:left 1.1s ease-in-out,top 1.1s ease-in-out;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;z-index:2}
+.sim2d .sav{font-size:clamp(19px,5.6vw,28px);line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35))}
+.sim2d.pet .sav{font-size:clamp(15px,4.4vw,22px)}
+.sim2d .snm{font-size:9px;font-weight:900;background:rgba(255,255,255,.88);color:#2b2a33;border-radius:6px;padding:0 4px;margin-top:-2px;white-space:nowrap}
+.sim2d.me .snm{background:var(--acc);color:#fff}
+.sim2d .bub{position:absolute;top:-16px;right:-12px;font-size:13px;background:#fff;border-radius:10px;padding:0 3px;box-shadow:0 1px 3px rgba(0,0,0,.3);animation:bob 1.6s ease-in-out infinite}
+.sim2d.sleep .sav{transform:rotate(-80deg)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.night{position:absolute;inset:0;background:#141a3c;opacity:0;pointer-events:none;z-index:3;transition:opacity 1s;border-radius:inherit}
+.town{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px;border-radius:16px;background:#8d8f96;background-image:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(255,255,255,.18) calc(25% - 1px) 25%);overflow:hidden;box-shadow:inset 0 0 0 3px #74767c}
+html[data-theme=dark] .town{background:#34353c;box-shadow:inset 0 0 0 3px #26272c}
+.tlabel{grid-column:1/-1;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);margin:-2px 2px -6px}
+.bld{position:relative;background:#a7d98b;border-radius:10px;padding:6px 3px 5px;text-align:center;cursor:pointer;min-height:70px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+html[data-theme=dark] .bld{background:#3f5f39}
+.bld.venue{background:#f3e6c8}
+html[data-theme=dark] .bld.venue{background:#5a4d35}
+.bld.apt{background:#cdd8ea}
+html[data-theme=dark] .bld.apt{background:#3b4560}
+.bld.mine{box-shadow:0 0 0 3px var(--acc),0 2px 0 rgba(0,0,0,.18)}
+.bld.sale{background:#e9ecd9}
+html[data-theme=dark] .bld.sale{background:#45473b}
+.bld.closed{filter:grayscale(.6) brightness(.85)}
+.bld:active{transform:scale(.96)}
+.bld .bi{font-size:clamp(20px,6.5vw,30px);line-height:1.1}
+.bld .bl{font-size:9.5px;font-weight:900;line-height:1.15;color:#2f2b26;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html[data-theme=dark] .bld .bl{color:#efeae0}
+.bld .bb{position:absolute;top:-6px;right:-5px;font-size:10px;font-weight:900;background:#fff;color:#2b2a33;border-radius:10px;padding:1px 5px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mklayer{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mk{position:absolute;transform:translate(-50%,-50%);font-size:clamp(18px,5.4vw,26px);pointer-events:auto;cursor:pointer;transition:left .5s linear,top .5s linear;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));white-space:nowrap}
+.mk.me{z-index:3}
+.mk.me::after{content:'';position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff}
+
 .logline{font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}
 .logline b{color:var(--mut);font-size:11px;display:block}
 
@@ -384,7 +435,7 @@ function doAct(d,who){const s=who||active();
  if(d.cost&&state.money<d.cost){toast('Not enough money 💸');return}
  if(d.cost)state.money-=d.cost;
  const before=SKILLS.map(([k])=>Math.floor(s.skills[k]));
- startBusy(s,d.n,d.i,d.mins||30,d.needs,x=>{if(d.skills)for(const k in d.skills)addSkill(x,k,d.skills[k]);
+ walkFor(s,d);startBusy(s,d.n,d.i,d.mins||30,d.needs,x=>{if(d.skills)for(const k in d.skills)addSkill(x,k,d.skills[k]);
   let msg=d.msg?`${x.name} ${d.msg}`:`${x.name} finished: ${d.n}`;
   if(d.after){const m=d.after(x);if(m)msg=m}
   msg+=healthHooks(x,d);
@@ -491,15 +542,15 @@ function moveIn(npc,role,partner){state.roommates=(state.roommates||[]).filter(x
 
 /* ============ map / places ============ */
 function venueOpen(id,h=hour()){const[o,c]=VENUES[id].open;const hh=(h<o&&c>24)?h+24:h;return hh>=o&&hh<c}
-function goTo(loc,label){const s=active();if(stg(s)<=1){toast('Babies & toddlers need an adult to take them places');return}if(s.busy){enqueue(s,`Go to ${label}`,'🚶',()=>goTo(loc,label));closeSheet();return}startBusy(s,`Heading to ${label}`,tripIcon(s),tripMins(s),null,(dv=>x=>{const a=dv?driveRisk(x):'';if(a==='dead')return null;x.loc=loc;return `📍 ${x.name} arrived at ${label}`+a})(canDriveS(s)));closeSheet();tab='home';save();render();window.scrollTo(0,0)}
-function goHome(){const s=active();if(s.busy){enqueue(s,'Go home','🏠',()=>goHome());closeSheet();return}startBusy(s,'Heading home',tripIcon(s),tripMins(s),null,x=>{x.loc={type:'home'};return `🏠 ${x.name} got home`});closeSheet();tab='home';save();render()}
+function goTo(loc,label){const s=active();if(stg(s)<=1){toast('Babies & toddlers need an adult to take them places');return}if(s.busy){enqueue(s,`Go to ${label}`,'🚶',()=>goTo(loc,label));closeSheet();return}startBusy(s,`Heading to ${label}`,tripIcon(s),tripMins(s),null,(dv=>x=>{const a=dv?driveRisk(x):'';if(a==='dead')return null;x.loc=loc;return `📍 ${x.name} arrived at ${label}`+a})(canDriveS(s)));s.busy.trip={from:mapKey(s.loc),to:mapKey(loc)};closeSheet();if(tab!=='map'){tab='home';window.scrollTo(0,0)}save();render()}
+function goHome(){const s=active();if(s.busy){enqueue(s,'Go home','🏠',()=>goHome());closeSheet();return}startBusy(s,'Heading home',tripIcon(s),tripMins(s),null,x=>{x.loc={type:'home'};return `🏠 ${x.name} got home`});s.busy.trip={from:mapKey(s.loc),to:mapKey({type:'home'})};closeSheet();if(tab!=='map')tab='home';save();render()}
 function knock(fid){const s=active();const f=state.worlds[state.world].fams.find(x=>x.id===fid);if(s.busy){enqueue(s,`Visit the ${f.last}s`,'🚪',()=>knock(fid));closeSheet();return}
  startBusy(s,`Heading to the ${f.last} house`,'🚪',tripMins(s),null,x=>{const home=f.members.filter(m=>npcStatus(m)==='home');
   if(!home.length)return `🚪 No one answered at the ${f.last} house — nobody's home`;
   const best=Math.max(...home.map(m=>rel(x,m.id).f));const h=hour();let ch=best>=40?.95:best>=15?.7:.3;if(h>=22||h<8)ch*=.25;
   if(Math.random()<ch){x.loc={type:'visit',fid};home.forEach(m=>{const r=rel(x,m.id);r.f=clamp(r.f+3,-100,100)});return `${home[0].name} ${home[0].last} welcomed ${x.name} inside 🏡`}
   const why=best<15?"they don't really know you":(h>=22||h<8)?"it's too late for visitors":"they're busy right now";return `🚪 The ${f.last}s turned ${x.name} away — ${why}`});
- closeSheet();tab='home';save();render()}
+ if(s.busy)s.busy.trip={from:mapKey(s.loc),to:f.lotId?'l:'+f.lotId:null};closeSheet();if(tab!=='map')tab='home';save();render()}
 
 /* ============ travel ============ */
 function routeCost(a,b){const c=Math.max(WORLDS[a].travel,WORLDS[b].travel);return canDrive()?Math.round(c/2):c}
@@ -539,8 +590,8 @@ function characterMenu(){const s=active();return()=>{const st=stg(s);const out=[
  if(st>=2)out.push({icon:'📞',label:'Call someone',right:'›',onClick:()=>pushMenu('Call someone',callMenu)});
  out.push({n:'Wait an hour',i:'⏳',mins:60,min:0,msg:'passed the time'});
  return out}}
-function roomActs(r){const out=[];if(r.type==='bathroom')out.push(...(isOff('water')?[offEntry('water','Sink')]:bathroomBasics()));if(r.type==='kitchen'&&!isHotel())out.push({n:'Order takeout',i:'📱',menu:()=>takeoutMenu('Takeout')});
- r.items.forEach(it=>{if(it.broken){out.push(...repairActs(it));return}if(itemOff(it)){out.push(offEntry(itemOff(it),ITEMS[it.id].n));return}if(ITEMS[it.id].type==='bed'&&!isHotel()&&roomOwner(r.id).length){out.push({icon:'🔑',label:`${roomOwner(r.id)[0].name}'s bed`,sub:"Your roommate's room — their bed is off-limits",disabled:true});return}itemActions(it).forEach(a=>out.push(Object.assign({},a,{sub:a.sub||((ITEMS[it.id].n)+' · '+needSummary(a))})))});return out}
+function roomActs(r){const out=[];if(r.type==='bathroom')out.push(...(isOff('water')?[offEntry('water','Sink')]:bathroomBasics().map(a=>Object.assign({},a,{_room:r.id}))));if(r.type==='kitchen'&&!isHotel())out.push({n:'Order takeout',i:'📱',menu:()=>takeoutMenu('Takeout')});
+ r.items.forEach(it=>{if(it.broken){out.push(...repairActs(it));return}if(itemOff(it)){out.push(offEntry(itemOff(it),ITEMS[it.id].n));return}if(ITEMS[it.id].type==='bed'&&!isHotel()&&roomOwner(r.id).length){out.push({icon:'🔑',label:`${roomOwner(r.id)[0].name}'s bed`,sub:"Your roommate's room — their bed is off-limits",disabled:true});return}itemActions(it).forEach(a=>out.push(Object.assign({},a,{sub:a.sub||[ITEMS[it.id].n,needSummary(a)].filter(Boolean).join(' · '),_room:r.id,_it:it.uid})))});return out}
 function callMenu(){const s=active();const known=allNpcs().filter(n=>(s.rels[n.id]||{f:0}).f>=10);if(!known.length)return[el('div',{class:'card mut'},'You don\'t know anyone well enough to call yet. Go meet people around town!')];
  return known.map(n=>({icon:avatar(n),label:`${n.name} ${n.last}`,sub:relLabel(s.rels[n.id],n.id,s)+` · ${WORLDS[n.wid].n}`,onClick:()=>{if(s.busy){busyToast(s);return}startBusy(s,`On the phone with ${n.name}`,'📞',20,{social:15,fun:4},x=>{const r=rel(x,n.id);r.f=clamp(r.f+3,-100,100);return `📞 ${x.name} had a nice phone call with ${n.name}`});closeSheet();save();render()}}))}
 function familyInteract(oid){return()=>{const s=active(),o=state.family.find(x=>x.id===oid);if(!o)return[];const ot=stg(o),out=[];
@@ -653,7 +704,7 @@ setInterval(()=>{const now=performance.now();const dt=Math.min(1000,now-lastTick
  if(!state||!state.home||state.gameOver||!state.speed||document.hidden)return;
  acc+=dt/1000*state.speed;const m=Math.floor(acc);if(m<=0)return;acc-=m;const h0=Math.floor(state.time/60);
  try{advance(m)}catch(e){console.error(e);setSpeed(0);toast('Simulation error: '+e.message);return}
- if(needRender||Math.floor(state.time/60)!==h0){needRender=false;render();if(sheetStack.length&&!document.querySelector('#shBody input'))refreshSheet()}else updateHeader()},100);
+ if(needRender||Math.floor(state.time/60)!==h0){needRender=false;render();if(sheetStack.length&&!document.querySelector('#shBody input'))refreshSheet()}else updateHeader();updateLive()},100);
 setInterval(()=>{if(state&&state.home)save()},15000);
 document.addEventListener('visibilitychange',()=>{if(!state)return;if(document.hidden)save();else lastTick=performance.now()});
 document.addEventListener('keydown',e=>{if(!state||!state.home||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key===' '){e.preventDefault();setSpeed(state.speed?0:prevSpeed||1)}if(e.key>='1'&&e.key<='5')setSpeed(SPEEDS[+e.key])});
@@ -910,8 +961,9 @@ applyTheme();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('ch
 
 /* ============ map ============ */
 function newsMenu(){return[el('div',{class:'card'},state.news.length?state.news.map(n=>el('div',{class:'logline'},el('b',{},`${n.t} · ${WORLDS[n.wid].n}`),n.m)):el('div',{class:'mut'},'No news yet. Check back after a few days!'))]}
-function renderMap(){const Wd=WORLDS[state.world];const W=state.worlds[state.world];const s=active();const out=[];
+function renderMap(){if(mapView()==='map')return renderTownPage();const Wd=WORLDS[state.world];const W=state.worlds[state.world];const s=active();const out=[];
  out.push(el('div',{class:'card'},el('h2',{},`${Wd.i} ${Wd.n}`),el('div',{class:'mut'},`${Wd.desc} · ${W.fams.flatMap(f=>f.members).length} people in town`),el('div',{style:'margin-top:8px'},el('button',{class:'btn gray',onclick:()=>pushMenu('Travel',travelMenu)},'✈️ Visit another town'),' ',el('button',{class:'btn gray',onclick:()=>pushMenu('Move to another town',moveTownMenu)},'🚚 Move'))));
+ out.push(viewToggle('map','list',['map','🗺️ Map'],['list','📋 List']));
  if(house())out.push(...buildList([isHotel()?'Your hotel':'Your home',{icon:isHotel()?'🏨':'🏡',label:house().n,sub:s.loc.type==='home'?'You are here':'Tap to go back',onClick:()=>s.loc.type==='home'?(tab='home',render()):goHome()}]));
  const nw=state.news.filter(n=>n.wid===state.world).slice(0,3);
  out.push(...buildList(['📰 Town news'].concat(nw.length?nw.map(n=>{const [ic,...rest]=n.m.split(' ');return{icon:ic,label:rest.join(' '),sub:n.t}}):[el('div',{class:'card mut'},'Nothing yet — town news shows up as days go by.')],[{icon:'🗞️',label:'All town news',right:'›',onClick:()=>pushMenu('Town news',newsMenu)}])));
@@ -925,7 +977,7 @@ function renderMap(){const Wd=WORLDS[state.world];const W=state.worlds[state.wor
 function aptSheet(b,wid=state.world){return()=>{const W=state.worlds[wid];return W.lots.filter(l=>l.bld===b).map(l=>{const H=HOMES[l.home];if(l.occ==='player')return{icon:'🏡',label:`Unit ${l.unit} — your apartment`,sub:H.n,onClick:()=>{closeSheet();tab='home';render()}};if(l.occ){const f=W.fams.find(x=>x.id===l.occ);return f?{icon:f.icon,label:`Unit ${l.unit} — ${famName(f)}`,sub:f.members.map(avatar).join(''),right:'›',onClick:()=>pushMenu(famName(f),famSheet(f.id,wid))}:null}return{icon:'🔑',label:`Unit ${l.unit} — for rent`,sub:`${H.n} · ${fmt$(H.rent)}/week · ${H.rooms.length} rooms`,right:'›',onClick:()=>pushMenu(`Unit ${l.unit}`,homeSheet(l.id,wid))}}).filter(Boolean)}}
 function venueSheet(v){return()=>{const V=VENUES[v];const o=venueOpen(v);const s=active();const ppl=peopleAt(v);const adultOk=!V.adult||stg(s)>=4;
  return[el('div',{class:'card center'},el('div',{class:'big'},V.i),el('h2',{},V.n),el('div',{class:'mut'},V.desc),el('div',{},el('span',{class:'pill'+(o?'':' o')},o?'Open now':'Closed'),el('span',{class:'pill b'},V.open[1]-V.open[0]>=24?'Open 24 hours':`${fmtH(V.open[0])}–${fmtH(V.open[1])}`))),
-  {icon:tripIcon(s),label:`Go to ${V.n}`,sub:!adultOk?'Adults only (18+)':o?`${tripMins(s)} min ${canDriveS(s)?'drive':'walk'}`:'Closed right now',disabled:!o||!adultOk,onClick:()=>goTo({type:'venue',id:v},V.n)},
+  s.loc.type==='venue'&&s.loc.id===v?{icon:'📍',label:"You're here — see what to do",onClick:()=>{closeSheet();tab='home';render()}}:{icon:tripIcon(s),label:`Go to ${V.n}`,sub:!adultOk?'Adults only (18+)':o?`${tripMins(s)} min ${canDriveS(s)?'drive':'walk'}`:'Closed right now',disabled:!o||!adultOk,onClick:()=>goTo({type:'venue',id:v},V.n)},
   `People there now (${ppl.length})`,...(ppl.length?ppl.map(n=>({icon:avatar(n),label:`${n.name} ${n.last}`,sub:personSub(n,s)})):[el('div',{class:'card mut'},'Nobody right now')])]}}
 function famSheet(fid,wid=state.world){return()=>{const f=state.worlds[wid].fams.find(x=>x.id===fid);if(!f)return['They moved away'];const s=active();
  return[el('div',{class:'card center'},el('div',{class:'big'},f.icon),el('h2',{},famName(f)),el('div',{class:'mut'},famAddr(f))),'Who lives here',...f.members.map(m=>{const st=npcStatus(m);return{icon:avatar(m),label:`${m.name} ${m.last}`,sub:[`${stageName(m.age)}, age ${m.age} · ${traitsOf(m).map(t=>(TRAITS[t]?TRAITS[t].i+' ':'')+t).join(', ')}`,...relsOf(m),`💼 ${jobText(m)}`,`You: ${relLabel(s.rels[m.id],m.id,s)}`].join('\n'),right:st==='home'?'🏠':st==='work'?'💼':st==='school'?'🎒':'🚶'}}),
@@ -1420,12 +1472,101 @@ function roommateSheet(n){return()=>{if(!isRoommate(n))return['They moved out'];
   r&&r.name!==`${n.name}'s Room`?{icon:'✏️',label:`Rename it "${n.name}'s Room"`,sub:`Now called ${r.name}`,onClick:()=>{r.name=`${n.name}'s Room`;save();refreshSheet();render();toast('✏️ Room renamed')}}:null,
   {icon:'💬',label:`Talk to ${n.name}`,right:'›',onClick:()=>pushMenu(n.name,talkMenu(n.id))},
   {icon:'📦',label:'Ask them to move out',onClick:()=>pushMenu('Move out?',()=>[confirmCard(`Ask ${n.name} to move out?`,'Ask them to leave',()=>{evictRoommate(n);const m=`📦 ${n.name} moved out`;log(m);toast(m);save();closeSheet();render()},true)])}]}}
+/* ============ 2D: shared ============ */
+const T2={W:6,H:5};
+const FLOOR={kitchen:'#f2e2c4',bathroom:'#d3ebf2',bedroom:'#e4d9f3',living:'#f0dac7',office:'#dde6d4',nursery:'#fbe1ea',game:'#d7def2',yard:'#c9e6b0',laundry:'#dfeef0'};
+let moveMode=false,MOVE_SEL=null;
+const homeView=()=>(state.ui&&state.ui.home)||'2d';
+const mapView=()=>(state.ui&&state.ui.map)||'map';
+function setView(k,v){state.ui=state.ui||{};state.ui[k]=v;moveMode=false;MOVE_SEL=null;save();render()}
+function viewToggle(k,cur,a,b){return el('div',{class:'vtog'},[a,b].map(([v,label])=>el('button',{class:cur===v?'on':'',onclick:()=>setView(k,v)},label)))}
+function nightAlpha(){const h=hour()+(state.time%60)/60;let a=0;if(h>=18&&h<21)a=(h-18)/3*.38;else if(h>=21||h<5)a=.38;else if(h>=5&&h<7)a=(7-h)/2*.38;if(!isHotel()&&isOff('electric')&&a>0)a+=.2;return a}
+function updateLive(){if(!state||!state.home||state.gameOver)return;try{if(tab==='home')updateSims();if(tab==='map')updateMarkers();const a=nightAlpha();document.querySelectorAll('.night').forEach(n=>n.style.opacity=a)}catch(e){console.error(e)}}
+
+/* ============ 2D: home ============ */
+function freeTile(r,occ){const order=[];for(let x=0;x<T2.W;x++)order.push([x,0]);for(let y=1;y<T2.H;y++)order.push([T2.W-1,y]);for(let x=T2.W-2;x>=0;x--)order.push([x,T2.H-1]);for(let y=T2.H-2;y>=1;y--)order.push([0,y]);for(let y=1;y<T2.H-1;y++)for(let x=1;x<T2.W-1;x++)order.push([x,y]);return order.find(t=>!occ.has(t.join(',')))||[Math.floor(Math.random()*T2.W),Math.floor(Math.random()*T2.H)]}
+function ensurePlaced(h){h.rooms.forEach(r=>{const occ=new Set();r.items.forEach(it=>{if(it.x!=null&&it.x<T2.W&&it.y<T2.H&&!occ.has(it.x+','+it.y))occ.add(it.x+','+it.y);else it.x=null});r.items.forEach(it=>{if(it.x!=null)return;const t=freeTile(r,occ);it.x=t[0];it.y=t[1];occ.add(t.join(','))})})}
+function randTile(r){const free=[];for(let y=0;y<T2.H;y++)for(let x=0;x<T2.W;x++)if(!r.items.some(i=>i.x===x&&i.y===y))free.push([x,y]);return free.length?R(free):[2,2]}
+function homeEntities(){const h=house();if(!h)return[];const out=[];
+ state.family.filter(atHouse).forEach(s=>out.push({id:s.id,o:s,kind:'sim',av:avatar(s),name:s.name}));
+ if(!isHotel()){(state.roommates||[]).filter(n=>npcStatus(n)==='home').forEach(n=>out.push({id:n.id,o:n,kind:'rm',av:avatar(n),name:n.name}));if(!isAwayHome())state.pets.forEach(p=>out.push({id:p.id,o:p,kind:'pet',av:PETS[p.sp].i,name:p.name}))}
+ out.forEach(e=>ensurePos(e));return out}
+function ensurePos(e){const h=house();const o=e.o;if(o.pos&&o.pos.h===h.n&&h.rooms.some(r=>r.id===o.pos.r))return;let r;
+ if(e.kind==='rm'&&o.roomId)r=h.rooms.find(x=>x.id===o.roomId);
+ if(!r)r=h.rooms.find(x=>x.type==='living')||h.rooms.find(x=>x.type==='bedroom')||h.rooms[0];const t=randTile(r);o.pos={h:h.n,r:r.id,x:t[0],y:t[1]}}
+function walkFor(s,d){const h=house();if(!h||!atHouse(s))return;let rid=d._room,uid=d._it;
+ if(!rid&&/leftover/i.test(d.n||'')){const r=h.rooms.find(rr=>rr.items.some(i=>ITEMS[i.id].type==='fridge'));if(r){rid=r.id;uid=r.items.find(i=>ITEMS[i.id].type==='fridge').uid}}
+ if(!rid)return;const r=h.rooms.find(x=>x.id===rid);if(!r)return;const it=uid&&r.items.find(i=>i.uid===uid);const t=it?[it.x,it.y]:randTile(r);s.pos={h:h.n,r:rid,x:t[0],y:t[1],on:!!it}}
+function tileXY(rid,x,y){const wrap=$('#h2d');const f=wrap&&wrap.querySelector(`.r2df[data-rid="${rid}"]`);if(!f)return null;const W=wrap.getBoundingClientRect(),F=f.getBoundingClientRect();return[F.left-W.left+(x+.5)/T2.W*F.width,F.top-W.top+(y+.5)/T2.H*F.height]}
+function simBubble(e){const o=e.o;if(e.kind==='pet'){const low=petNeeds(o).some(([k])=>o.needs[k]<25);return low?'❗':''}if(e.kind==='rm')return'';if(o.busy)return/^(Sleep|Nap)/.test(o.busy.label)?'💤':(o.busy.icon||'⏳');if(o.sick)return ILL[o.sick.id].i;if(NEEDS.some(([k])=>o.needs[k]<20))return'❗';return''}
+function updateSims(){const layer=$('#simlayer');if(!layer)return;const ents=homeEntities();const seen=new Set();const stack={};
+ ents.forEach(e=>{const p=e.o.pos;const key=p.r+':'+p.x+':'+p.y;const n=stack[key]=(stack[key]||0)+1;let xy=tileXY(p.r,p.x,p.y);if(!xy)return;xy=[xy[0]+(n-1)*10,xy[1]+(n-1)*4];
+  let node=document.getElementById('s2d-'+e.id);if(!node){node=el('div',{class:'sim2d '+e.kind,id:'s2d-'+e.id,onclick:ev=>{ev.stopPropagation();simClick(e)}},el('div',{class:'bub'}),el('div',{class:'sav'}),el('div',{class:'snm'}));node.style.left=xy[0]+'px';node.style.top=xy[1]+'px';layer.append(node)}
+  seen.add(node.id);node.classList.toggle('me',e.o.id===state.activeId);node.classList.toggle('sleep',!!(e.o.busy&&/^(Sleep|Nap)/.test(e.o.busy.label)));
+  node.style.left=xy[0]+'px';node.style.top=xy[1]+'px';node.children[1].textContent=e.av;node.children[2].textContent=e.name;const b=simBubble(e);node.children[0].textContent=b;node.children[0].style.display=b?'':'none'});
+ [...layer.children].forEach(c=>{if(!seen.has(c.id))c.remove()})}
+function simClick(e){if(e.kind==='pet')return pushMenu(e.o.name,petSheet(e.o.id));if(e.kind==='rm')return pushMenu(e.o.name,roommateSheet(e.o));if(e.o.id===state.activeId)pushMenu(e.o.name,characterMenu());else{state.activeId=e.o.id;save();render();toast(`🎮 Now controlling ${e.o.name}`)}}
+function wander(){if(!state||!state.home||tab!=='home'||!state.speed||document.hidden||!house())return;const h=house();
+ homeEntities().forEach(e=>{const o=e.o;if(o.busy||(o._hold&&o._hold>Date.now()))return;if(Math.random()>(e.kind==='pet'?.45:.28))return;let r=h.rooms.find(x=>x.id===o.pos.r)||h.rooms[0];
+  if(Math.random()<(e.kind==='pet'?.35:.12))r=R(h.rooms);if(e.kind==='rm'&&o.roomId&&Math.random()<.5)r=h.rooms.find(x=>x.id===o.roomId)||r;const t=randTile(r);o.pos={h:h.n,r:r.id,x:t[0],y:t[1]}});updateSims()}
+setInterval(wander,2600);
+function floorClick(ev,r){const rect=ev.currentTarget.getBoundingClientRect();const x=clamp(Math.floor((ev.clientX-rect.left)/rect.width*T2.W),0,T2.W-1),y=clamp(Math.floor((ev.clientY-rect.top)/rect.height*T2.H),0,T2.H-1);
+ if(moveMode){if(MOVE_SEL)moveItemTo(r,x,y);else toast('Tap a piece of furniture first');return}
+ const s=active();if(!atHouse(s)){toast(`${s.name} isn't home`);return}if(s.busy){toast(`${s.name} is busy (${s.busy.label})`);return}
+ s.pos={h:house().n,r:r.id,x,y};s._hold=Date.now()+12000;updateSims()}
+function itemClick(r,it){if(moveMode){MOVE_SEL=MOVE_SEL&&MOVE_SEL.uid===it.uid?null:{uid:it.uid};render();return}pushMenu(ITEMS[it.id].n,itemSheet(r.id,it.uid))}
+function itemSheet(rid,uid){return()=>{const h=house();const r=h&&h.rooms.find(x=>x.id===rid);const it=r&&r.items.find(x=>x.uid===uid);if(!it)return['It was moved or sold'];const d=ITEMS[it.id];const s=active();
+ const acts=roomActs({id:r.id,type:'_one',items:[it]});const out=[el('div',{class:'card center'},el('div',{class:'big'},d.i),el('h2',{},d.n),el('div',{},'⭐'.repeat(d.tier)),el('div',{class:'mut'},`${r.name}${it.broken?' · 🔧 broken':''}`))];
+ if(!atHouse(s))out.push(el('div',{class:'card mut'},`${s.name} isn't home right now.`));else{out.push(acts.length?'Things to do':'Nothing to do with this yet');acts.forEach(a=>out.push(a))}
+ if(!isHotel())out.push('Arrange',{icon:'✋',label:'Move this',sub:'Then tap an empty spot in any room',onClick:()=>{moveMode=true;MOVE_SEL={uid};closeSheet();render();toast('✋ Now tap an empty spot to put it')}},{icon:'🔨',label:'Sell or manage in Build mode',right:'›',onClick:()=>{closeSheet();tab='build';render();pushMenu(d.n,ownedItemMenu(it,r))}});
+ return out}}
+function moveItemTo(r,x,y){const h=house();const from=h.rooms.find(rr=>rr.items.some(i=>i.uid===MOVE_SEL.uid));if(!from){MOVE_SEL=null;return}const it=from.items.find(i=>i.uid===MOVE_SEL.uid);
+ if(r.items.some(i=>i!==it&&i.x===x&&i.y===y)){toast('Something is already there');return}from.items=from.items.filter(i=>i!==it);it.x=x;it.y=y;r.items.push(it);MOVE_SEL=null;toast(`${ITEMS[it.id].i} ${ITEMS[it.id].n} moved${from!==r?` to ${r.name}`:''}`);save();render()}
+function renderHouse2D(h){ensurePlaced(h);const hotel=isHotel();const wrap=el('div',{class:'h2d'+(moveMode?' moving':''),id:'h2d'});
+ h.rooms.forEach(r=>{const own=!hotel?roomOwner(r.id):[];
+  const floor=el('div',{class:'r2df','data-rid':r.id,onclick:ev=>floorClick(ev,r)},r.items.map(it=>el('div',{class:'it2d'+(it.broken||itemOff(it)?' off':'')+(MOVE_SEL&&MOVE_SEL.uid===it.uid?' sel':''),style:`left:${it.x/T2.W*100}%;top:${it.y/T2.H*100}%;width:${100/T2.W}%;height:${100/T2.H}%`,title:ITEMS[it.id].n,onclick:ev=>{ev.stopPropagation();itemClick(r,it)}},ITEMS[it.id].i,it.broken?el('span',{class:'fix'},'🔧'):null)));
+  wrap.append(el('div',{class:'r2d',style:`--floor:${FLOOR[r.type]||'#ececec'}`},el('div',{class:'r2dh',onclick:()=>pushMenu(r.name,roomMenu(r.id))},`${(ROOM_TYPES[r.type]||['','🚪'])[1]} ${r.name}${own.length?` · 🔑 ${own[0].name}`:''}`,el('span',{class:'mut'},' ›')),floor))});
+ wrap.append(el('div',{class:'simlayer',id:'simlayer'}),el('div',{class:'night'}));return wrap}
+function homeViewBlock(h,hotel){const out=[viewToggle('home',homeView(),['2d','🏠 2D view'],['list','📋 List view'])];if(homeView()!=='2d')return out;
+ const away=state.family.filter(s=>!atHouse(s));
+ out.push(el('div',{class:'mut',style:'margin:2px 4px 6px;font-size:12px'},moveMode?(MOVE_SEL?'✋ Now tap an empty spot in any room to put it there.':'✋ Tap a piece of furniture to pick it up.'):'Tap furniture to use it · tap the floor to walk · tap a sim or pet · tap a room name for its menu'));
+ if(!hotel)out.push(el('div',{style:'display:flex;gap:6px;margin-bottom:6px'},el('button',{class:'btn '+(moveMode?'':'gray'),style:'padding:6px 10px;font-size:13px',onclick:()=>{moveMode=!moveMode;MOVE_SEL=null;render()}},moveMode?'✅ Done moving':'✋ Move furniture')));
+ out.push(renderHouse2D(h));
+ if(away.length)out.push(el('div',{class:'mut',style:'margin:6px 4px;font-size:12px'},'Out right now: '+away.map(s=>`${avatar(s)} ${s.name} (${s.loc.type==='away'?s.loc.label.toLowerCase():s.loc.type==='venue'?VENUES[s.loc.id].n:'visiting'})`).join(' · ')));
+ return out}
+
+/* ============ 2D: town map ============ */
+function mapKey(loc){if(!loc)return null;if(loc.type==='venue')return'v:'+loc.id;if(loc.type==='visit'){const f=state.worlds[state.world].fams.find(x=>x.id===loc.fid);return f&&f.lotId?'l:'+f.lotId:null}if(loc.type==='home'){if(isHotel()||!state.home||isAwayHome())return null;const l=lotById(state.homeWorld,state.home.lotId);if(!l)return null;return l.kind==='apt'?'b:'+l.bld:'l:'+l.id}return null}
+function townCells(wid){const W=state.worlds[wid],Wd=WORLDS[wid];const down=Wd.venues.map(v=>({k:'v:'+v,kind:'venue',id:v}));const res=[];
+ [...new Set(W.lots.filter(l=>l.kind==='apt').map(l=>l.bld))].forEach(b=>res.push({k:'b:'+b,kind:'apt',id:b}));W.lots.filter(l=>l.kind==='house').forEach(l=>res.push({k:'l:'+l.id,kind:'lot',id:l.id}));return{down,res}}
+function bldNode(c,wid){const W=state.worlds[wid];let icon='🏠',label='',badge=null,cls='bld '+c.kind,click=null;
+ if(c.kind==='venue'){const V=VENUES[c.id];const o=venueOpen(c.id);const n=o?peopleAt(c.id).length:0;icon=V.i;label=V.n;if(!o)cls+=' closed';badge=o?(n?`👥${n}`:''):'🌙';click=()=>pushMenu(V.n,venueSheet(c.id))}
+ else if(c.kind==='apt'){const u=W.lots.filter(l=>l.bld===c.id);const vac=u.filter(l=>!l.occ).length;icon=u[0].bicon||'🏢';label=c.id;if(u.some(l=>l.occ==='player'))cls+=' mine';badge=vac?`🔑${vac}`:'';click=()=>pushMenu(c.id,aptSheet(c.id))}
+ else{const l=W.lots.find(x=>x.id===c.id);const H=HOMES[l.home];if(l.occ==='player'){icon='🏡';label='Your home';cls+=' mine';click=()=>{tab='home';render()}}else if(l.occ){const f=W.fams.find(x=>x.id===l.occ);icon=f?f.icon:'🏠';label=f?(f.label?f.members[0].name+'…':`${f.last}s`):'Home';click=()=>f&&pushMenu(famName(f),famSheet(f.id))}else{icon='🏷️';label=WORLDS[wid].res?`For sale ${fmt$(H.p)}`:'Empty';cls+=' sale';click=()=>WORLDS[wid].res&&pushMenu(H.n,homeSheet(l.id))}}
+ return el('div',{class:cls,'data-k':c.k,onclick:click},el('div',{class:'bi'},icon),el('div',{class:'bl'},label),badge?el('div',{class:'bb'},badge):null)}
+function renderTown2D(){const wid=state.world;const{down,res}=townCells(wid);const map=el('div',{class:'town',id:'town'});
+ map.append(el('div',{class:'tlabel'},`🏙️ ${WORLDS[wid].res?'Downtown':'Around town'}`),...down.map(c=>bldNode(c,wid)),el('div',{class:'tlabel'},`🏘️ ${WORLDS[wid].res?'Neighborhood':'Local homes'}`),...res.map(c=>bldNode(c,wid)),el('div',{class:'mklayer',id:'mklayer'}),el('div',{class:'night'}));return map}
+function bldCenter(k){const t=$('#town');if(!t||!k)return null;const b=[...t.querySelectorAll('[data-k]')].find(n=>n.dataset.k===k);if(!b)return null;const T=t.getBoundingClientRect(),B=b.getBoundingClientRect();return[B.left-T.left+B.width/2,B.top-T.top+B.height*.42]}
+function updateMarkers(){const layer=$('#mklayer');if(!layer)return;const seen=new Set();const stack={};
+ state.family.forEach(s=>{let xy=null;const b=s.busy;if(b&&b.trip){const a=bldCenter(b.trip.from),z=bldCenter(b.trip.to);const t=clamp((state.time-b.start)/b.mins,0,1);if(a&&z)xy=[a[0]+(z[0]-a[0])*t,a[1]+(z[1]-a[1])*t];else xy=z||a}else xy=bldCenter(mapKey(s.loc));if(!xy)return;
+  const key=Math.round(xy[0])+':'+Math.round(xy[1]);const n=stack[key]=(stack[key]||0)+1;xy=[xy[0]+(n-1)*14-6,xy[1]+(n-1)*3];
+  let node=document.getElementById('mk-'+s.id);if(!node){node=el('div',{class:'mk',id:'mk-'+s.id,onclick:ev=>{ev.stopPropagation();if(s.id===state.activeId)pushMenu(s.name,characterMenu());else{state.activeId=s.id;save();render()}}});node.style.left=xy[0]+'px';node.style.top=xy[1]+'px';layer.append(node)}
+  seen.add(node.id);node.textContent=(b&&b.trip?tripIconFor(b):'')+avatar(s);node.classList.toggle('me',s.id===state.activeId);node.style.left=xy[0]+'px';node.style.top=xy[1]+'px'});
+ [...layer.children].forEach(c=>{if(!seen.has(c.id))c.remove()})}
+const tripIconFor=b=>b.icon==='🚗'?'🚗':'';
+function renderTownPage(){const Wd=WORLDS[state.world];const W=state.worlds[state.world];const nw=state.news.filter(n=>n.wid===state.world).slice(0,3);const away=state.family.filter(s=>s.loc.type==='away');
+ return el('div',{},el('div',{class:'card'},el('h2',{},`${Wd.i} ${Wd.n}`),el('div',{class:'mut'},`${Wd.desc} · ${W.fams.flatMap(f=>f.members).length} people in town`),el('div',{style:'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap'},el('button',{class:'btn gray',onclick:()=>pushMenu('Travel',travelMenu)},'✈️ Visit another town'),el('button',{class:'btn gray',onclick:()=>pushMenu('Move to another town',moveTownMenu)},'🚚 Move'))),
+  viewToggle('map','map',['map','🗺️ Map'],['list','📋 List']),
+  el('div',{class:'mut',style:'margin:2px 4px 6px;font-size:12px'},'Tap any building · 👥 = people there · 🌙 = closed · 🔑 = apartments for rent'+(away.length?` · away: ${away.map(s=>`${avatar(s)} ${s.loc.label.toLowerCase()}`).join(', ')}`:'')),
+  renderTown2D(),
+  ...buildList(['📰 Town news'].concat(nw.length?nw.map(n=>{const[ic,...rest]=n.m.split(' ');return{icon:ic,label:rest.join(' '),sub:n.t}}):[el('div',{class:'card mut'},'Nothing yet — town news shows up as days go by.')],[{icon:'🗞️',label:'All town news',right:'›',onClick:()=>pushMenu('Town news',newsMenu)}])))}
+
 /* ============ rendering ============ */
 function render(){if(QUIET){needRender=true;return}const y=window.scrollY;const app=$('#app');app.innerHTML='';
  if(state&&state.gameOver){app.append(renderGameOver());return}
  if(!state){app.append(renderCreate());return}
  if(!state.home){app.append(renderPickHome());return}
- app.append(renderHeader(),el('main',{},renderTab()),renderNav());window.scrollTo(0,y)}
+ app.append(renderHeader(),el('main',{},renderTab()),renderNav());window.scrollTo(0,y);requestAnimationFrame(updateLive)}
 function needBars(s,compact){return el('div',{class:'needs'},NEEDS.map(([k,i,n])=>{const v=Math.round(s.needs[k]);const c=v>=60?'var(--acc)':v>=30?'var(--warn)':'var(--bad)';return el('div',{class:'need'},`${i} ${compact?'':n}`,el('span',{},v),el('div',{class:'bar'},el('i',{style:`width:${v}%;background:${c}`})))}))}
 function fmtLeft(m){m=Math.max(0,Math.ceil(m));return m<60?`${m}m`:`${Math.floor(m/60)}h ${m%60}m`}
 function busyBox(s){const b=s.busy;if(!b)return null;const pct=clamp((state.time-b.start)/b.mins*100,0,100);
@@ -1451,8 +1592,8 @@ function renderHome(){const s=active();
  return el('div',{},
   el('div',{class:'card'},el('h2',{},`${hotel?'🏨':'🏡'} ${h.n}`),el('div',{class:'mut'},hotel?`Checked in · ${fmt$(HOTELS[state.hotel.hid].night)}/night · ${WORLDS[state.world].n}`:`${state.home.addr}${state.home.rent?` · rent ${fmt$(state.home.rent)}/wk`:''} · ${h.rooms.length} rooms`),
    hotel?el('div',{style:'margin-top:8px'},el('button',{class:'btn ghost',onclick:()=>pushMenu('Check out',()=>[confirmCard(`Check out and travel home to ${WORLDS[state.homeWorld].n}? (${fmt$(routeCost(state.world,state.homeWorld)*state.family.length)} travel)`,'Check out & go home',()=>goHomeWorld(false))])},'🧳 Check out & go home')):null),
-  ...homeBanners(),el('div',{class:'sec'},'Rooms — tap one'),
-  el('div',{class:'rooms'},h.rooms.map(r=>{const who=famHome().filter(()=>false);return el('div',{class:'room',onclick:()=>pushMenu(r.name,roomMenu(r.id))},el('div',{class:'rn'},`${(ROOM_TYPES[r.type]||['','🚪'])[1]} ${r.name}`),el('div',{class:'ri'},r.items.map(i=>ITEMS[i.id].i+(i.broken?'🔧':'')).join('')||el('span',{class:'mut'},'empty')),el('div',{class:'who'},`${r.items.length} item${r.items.length===1?'':'s'}${!hotel&&roomOwner(r.id).length?` · 🔑 ${roomOwner(r.id).map(x=>x.name).join(', ')}'s room`:''}`))})),
+  ...homeBanners(),...homeViewBlock(h,hotel),homeView()==='2d'?null:el('div',{class:'sec'},'Rooms — tap one'),
+  homeView()==='2d'?null:el('div',{class:'rooms'},h.rooms.map(r=>{const who=famHome().filter(()=>false);return el('div',{class:'room',onclick:()=>pushMenu(r.name,roomMenu(r.id))},el('div',{class:'rn'},`${(ROOM_TYPES[r.type]||['','🚪'])[1]} ${r.name}`),el('div',{class:'ri'},r.items.map(i=>ITEMS[i.id].i+(i.broken?'🔧':'')).join('')||el('span',{class:'mut'},'empty')),el('div',{class:'who'},`${r.items.length} item${r.items.length===1?'':'s'}${!hotel&&roomOwner(r.id).length?` · 🔑 ${roomOwner(r.id).map(x=>x.name).join(', ')}'s room`:''}`))})),
   el('div',{class:'sec'},'Who\'s here'),
   el('div',{class:'card',style:'padding:2px 12px'},famHome().map(m=>rowNode({icon:avatar(m),label:m.name+(m.id===state.activeId?' (you)':''),sub:m.busy?`${m.busy.icon||'⏳'} ${m.busy.label}…`:`${stageName(m.age)} · ${moodEmoji(m)} · ${lowNeeds(m)}`,right:m.id===state.activeId?'':'›',onClick:()=>{if(m.id===state.activeId)pushMenu(m.name,characterMenu());else pushMenu(m.name,familyInteract(m.id))}})),famHome().length?null:el('div',{class:'mut',style:'padding:10px 0'},'Nobody is home.')),
   ...(hotel?[]:roommateBlock()),
@@ -1520,7 +1661,7 @@ function renderMore(){return el('div',{},
   'Household',{icon:'🧾',label:'Bills',sub:(()=>{const u=(state.bills||[]).filter(b=>!b.paid);return u.length?`${u.length} unpaid · ${fmt$(u.reduce((a,b)=>a+billCost(b),0))}`:'All paid up'})(),right:fmt$(state.money),onClick:()=>pushMenu('Bills',billsMenu)},{icon:'🛡️',label:'Insurance',sub:'Car, home or renters, and life',right:'›',onClick:()=>pushMenu('Insurance',insMenu)},{icon:'📅',label:'Calendar & seasons',sub:seasonText(),right:'›',onClick:()=>pushMenu('Calendar',calendarMenu)},{icon:'🔑',label:'Roommates',sub:`${(state.roommates||[]).length} living with you`,right:'›',onClick:()=>pushMenu('Find a roommate',roommateMenu)},{icon:'🎮',label:'Switch household',sub:'Play as another family in town',right:'›',onClick:()=>pushMenu('Switch household',switchMenu)},{icon:'📔',label:'Family diary',sub:'Everything that happened',right:'›',onClick:()=>pushMenu('Diary',()=>[el('div',{class:'card'},state.log.length?state.log.map(l=>el('div',{class:'logline'},el('b',{},l.t),l.m)):el('div',{class:'mut'},'Nothing yet.'))])},
   'Game',themeEntry(),needsEntry(),autonomyEntry(),deathsEntry(),{icon:'🧪',label:'Cheats',sub:'Money, skills, relationships & more',right:'›',onClick:()=>pushMenu('Cheats',cheatMenu)},{icon:'❓',label:'How to play',right:'›',onClick:()=>pushMenu('How to play',howTo)},{icon:'🔄',label:'Start a new game',sub:'Erases this family',onClick:()=>pushMenu('New game?',()=>[confirmCard('Start over? This family and their home will be gone for good.','Start a new game',()=>{try{localStorage.removeItem(SAVE_KEY)}catch(e){}state=null;draft=null;tab='home';closeSheet();render()},true)])}]),
  el('div',{class:'mut center',style:'margin-top:14px'},'Progress saves automatically in this browser.'))}
-function howTo(){return[el('div',{class:'card',html:`<p><b>Needs</b> drop over time. Keep them up by doing things — tap <b>▶ Actions</b> or your character's picture for a list sorted by room.</p><p><b>Time</b> runs on its own, like Prison Authority: at 1x, 1 real second = 1 in-game minute. Use ❚❚ to pause and 2x–30x to speed up (keyboard: Space, 1–5). Actions take time to finish. Your character shows a progress bar, and you can ⏩ skip to the end or ✕ cancel. Each family member can be busy with their own thing at the same time.</p><p><b>Rooms</b>: tap a room on the Home tab to use what's in it, or rename it (e.g. "Mia's Room").</p><p><b>Build mode</b>: buy furniture & upgrades (⭐⭐⭐ = better), place them in any room, sell old stuff for half price, or build new rooms.</p><p><b>Promotions</b>: each job shows a 📈 progress bar. It fills as you work, and at 100% you're promoted once you meet that level's skill requirements (✅/❌). Pick a work focus — work hard, meet coworkers, practice skills, take it easy, or normal.</p><p><b>Work</b>: get a job in the Family tab. Go to work during the shift window. Good mood + skills = promotions. Skipping work hurts performance.</p><p><b>Map</b>: visit places, meet people, tap someone to talk. Knock on neighbors' doors — strangers may turn you away, and nobody answers if they're out.</p><p><b>Romance</b>: adults can flirt, become partners, propose (they move in!) and try for a baby in a bed.</p><p><b>Ages</b>: everyone has a birthday every 7 days. Babies need an adult to feed, bathe and put them to bed in a crib.</p><p><b>Vacations</b>: travel from the More tab, check into a hotel, buy souvenirs for your inventory.</p><p><b>Pets</b>: buy a pet bed (Build → Pets), then adopt a dog, cat, bunny, hamster or parrot at the pet shelter on the Map. Pets have needs: feed, cuddle, bathe and play with them, walk your dog, teach tricks, and buy toys. A neglected pet gets taken back to the shelter. While you travel, a pet sitter looks after them for $15 a night.</p><p><b>Town life</b>: neighbors date, marry, move in together, have babies and move out on their own. Newcomers move into empty houses and apartments, townies wander around, and tourists visit for a few days. Check 📰 Town news on the Map. Tap a household to see how everyone is related and where they work.</p><p><b>Homes</b>: buy a house, or rent an apartment (deposit up front, rent added to Sunday bills).</p><p><b>Health</b>: sims can catch colds and the flu, get food poisoning or sprain an ankle. Rest, take medicine, or visit the clinic. Flu shots and vitamins help. You can call in sick.</p><p><b>Breakdowns</b>: appliances sometimes break. Fix them yourself (Handiness) or call a repair person.</p><p><b>Cars</b>: get a learner's permit and driver's license at the DMV, then buy a car at Sunny Side Motors. Drivers get around town in 8 minutes instead of 20, and trips to other worlds are half price.</p><p><b>Shopping</b>: the mall sells furniture, electronics, outfits, skill books, medicine, gifts and more. Usable items go in your 🎒 Backpack.</p><p><b>Skills</b>: Cooking, Fitness, Charisma, Logic, Creativity, Music, Gardening, Handiness, Driving and Wellness.</p><p><b>Traits</b>: each sim has up to 3 personality traits that change how fast needs drop, how quickly skills grow and how conversations go. Edit them in Family → More → Traits.</p><p><b>Queue</b>: pick more actions while someone is busy and they line up (up to 6). Tap a queued task to remove it.</p><p><b>Leftovers</b>: cook extra to save servings in the fridge. They last 3 days, and the family eats them when hungry.</p><p><b>University</b>: young adults and up can enroll at a university, attend lectures and study at home. Graduates start matching careers one level higher with +15% pay.</p><p><b>Death</b>: sims can die of old age, flu complications, starvation or rare car accidents. You can turn deaths off in More.</p><p><b>Bills</b>: new bills arrive every Sunday (see the breakdown in More → Bills) and are due 3 days later. Unpaid electric, water or internet gets shut off until you pay, plus a $50 reconnect fee. Late rent or mortgage gets a late fee. Turn on autopay if you'd rather not think about it.</p><p><b>Insurance</b>: car, home (owners) or renters, and life insurance. Covers accidents, burglaries, fires and storms.</p><p><b>Groceries</b>: buy ingredients at the grocery store. Recipes show what you need (✅ / ❌). No ingredients? You can still pay to cook it.</p><p><b>Laundry</b>: laundry piles up daily. Use a washer & dryer, or your apartment building's laundry room.</p><p><b>Seasons</b>: Spring, Summer, Fall and Winter make a year. Change season length and aging speed in the calendar (tap the date at the top). Each season has a holiday.</p><p><b>Roommates</b>: rent out a spare bed to a roommate who pays weekly and lives their own life.</p><p><b>Switch household</b>: play as any family in town from More or by tapping a household on the Map.</p><p><b>Funerals</b>: when someone dies the family grieves. Hold a funeral at the funeral home to help them heal.</p>`})]}
+function howTo(){return[el('div',{class:'card',html:`<p><b>Needs</b> drop over time. Keep them up by doing things — tap <b>▶ Actions</b> or your character's picture for a list sorted by room.</p><p><b>Time</b> runs on its own, like Prison Authority: at 1x, 1 real second = 1 in-game minute. Use ❚❚ to pause and 2x–30x to speed up (keyboard: Space, 1–5). Actions take time to finish. Your character shows a progress bar, and you can ⏩ skip to the end or ✕ cancel. Each family member can be busy with their own thing at the same time.</p><p><b>2D view</b>: the Home tab shows your house from above. Tap furniture to use it, tap the floor to walk, tap a sim to control them, or tap ✋ Move furniture to rearrange (furniture can move between rooms). The Map tab shows the whole town — tap any building, and watch your sims travel. Switch to 📋 List view any time.</p><p><b>Rooms</b>: tap a room on the Home tab to use what's in it, or rename it (e.g. "Mia's Room").</p><p><b>Build mode</b>: buy furniture & upgrades (⭐⭐⭐ = better), place them in any room, sell old stuff for half price, or build new rooms.</p><p><b>Promotions</b>: each job shows a 📈 progress bar. It fills as you work, and at 100% you're promoted once you meet that level's skill requirements (✅/❌). Pick a work focus — work hard, meet coworkers, practice skills, take it easy, or normal.</p><p><b>Work</b>: get a job in the Family tab. Go to work during the shift window. Good mood + skills = promotions. Skipping work hurts performance.</p><p><b>Map</b>: visit places, meet people, tap someone to talk. Knock on neighbors' doors — strangers may turn you away, and nobody answers if they're out.</p><p><b>Romance</b>: adults can flirt, become partners, propose (they move in!) and try for a baby in a bed.</p><p><b>Ages</b>: everyone has a birthday every 7 days. Babies need an adult to feed, bathe and put them to bed in a crib.</p><p><b>Vacations</b>: travel from the More tab, check into a hotel, buy souvenirs for your inventory.</p><p><b>Pets</b>: buy a pet bed (Build → Pets), then adopt a dog, cat, bunny, hamster or parrot at the pet shelter on the Map. Pets have needs: feed, cuddle, bathe and play with them, walk your dog, teach tricks, and buy toys. A neglected pet gets taken back to the shelter. While you travel, a pet sitter looks after them for $15 a night.</p><p><b>Town life</b>: neighbors date, marry, move in together, have babies and move out on their own. Newcomers move into empty houses and apartments, townies wander around, and tourists visit for a few days. Check 📰 Town news on the Map. Tap a household to see how everyone is related and where they work.</p><p><b>Homes</b>: buy a house, or rent an apartment (deposit up front, rent added to Sunday bills).</p><p><b>Health</b>: sims can catch colds and the flu, get food poisoning or sprain an ankle. Rest, take medicine, or visit the clinic. Flu shots and vitamins help. You can call in sick.</p><p><b>Breakdowns</b>: appliances sometimes break. Fix them yourself (Handiness) or call a repair person.</p><p><b>Cars</b>: get a learner's permit and driver's license at the DMV, then buy a car at Sunny Side Motors. Drivers get around town in 8 minutes instead of 20, and trips to other worlds are half price.</p><p><b>Shopping</b>: the mall sells furniture, electronics, outfits, skill books, medicine, gifts and more. Usable items go in your 🎒 Backpack.</p><p><b>Skills</b>: Cooking, Fitness, Charisma, Logic, Creativity, Music, Gardening, Handiness, Driving and Wellness.</p><p><b>Traits</b>: each sim has up to 3 personality traits that change how fast needs drop, how quickly skills grow and how conversations go. Edit them in Family → More → Traits.</p><p><b>Queue</b>: pick more actions while someone is busy and they line up (up to 6). Tap a queued task to remove it.</p><p><b>Leftovers</b>: cook extra to save servings in the fridge. They last 3 days, and the family eats them when hungry.</p><p><b>University</b>: young adults and up can enroll at a university, attend lectures and study at home. Graduates start matching careers one level higher with +15% pay.</p><p><b>Death</b>: sims can die of old age, flu complications, starvation or rare car accidents. You can turn deaths off in More.</p><p><b>Bills</b>: new bills arrive every Sunday (see the breakdown in More → Bills) and are due 3 days later. Unpaid electric, water or internet gets shut off until you pay, plus a $50 reconnect fee. Late rent or mortgage gets a late fee. Turn on autopay if you'd rather not think about it.</p><p><b>Insurance</b>: car, home (owners) or renters, and life insurance. Covers accidents, burglaries, fires and storms.</p><p><b>Groceries</b>: buy ingredients at the grocery store. Recipes show what you need (✅ / ❌). No ingredients? You can still pay to cook it.</p><p><b>Laundry</b>: laundry piles up daily. Use a washer & dryer, or your apartment building's laundry room.</p><p><b>Seasons</b>: Spring, Summer, Fall and Winter make a year. Change season length and aging speed in the calendar (tap the date at the top). Each season has a holiday.</p><p><b>Roommates</b>: rent out a spare bed to a roommate who pays weekly and lives their own life.</p><p><b>Switch household</b>: play as any family in town from More or by tapping a household on the Map.</p><p><b>Funerals</b>: when someone dies the family grieves. Hold a funeral at the funeral home to help them heal.</p>`})]}
 
 /* ============ new game ============ */
 function newDraftMember(stage,role){const g=R(['f','m']);return{name:'',g,stage,role,traits:[],tone:draft&&draft.members[0]?draft.members[0].tone||0:0}}
