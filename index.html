@@ -188,6 +188,15 @@ body.isofull{overflow:hidden}
 .tfam{position:absolute;transform:translate(-50%,-100%);font-size:15px;background:#fff;border:2px solid #3b2f2f;border-radius:10px;padding:0 3px;white-space:nowrap;animation:ibob 1.4s ease-in-out infinite}.tfam.me{background:#c4f2cf}
 .ttag{position:absolute;transform:translate(-50%,-100%);font-size:10px;font-weight:900;color:#fff;background:#6b5a50;border-radius:6px;padding:0 4px;border:2px solid #2b2323;white-space:nowrap}.ttag.me{background:#3a9e62}
 .itag.npc{background:#8a8078;font-weight:800;opacity:.9}
+@media (min-width:760px){
+#app{max-width:1280px}nav .in{max-width:760px}.sheet{max-width:640px}
+body.wide main{padding:0 16px 96px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:18px;align-items:start}
+.wl{position:sticky;top:calc(var(--hh,180px) + 6px)}
+.wl .isow{margin:0;height:calc(100vh - var(--hh,180px) - 96px);min-height:380px;max-height:none;border:3px solid #3b2f2f;border-radius:16px}
+.wl .isow.full{border-radius:0;border:0;height:auto}
+.wr{min-width:0}
+}
 </style>
 </head>
 <body>
@@ -1601,7 +1610,7 @@ function renderTownPage(){const Wd=WORLDS[state.world];const W=state.worlds[stat
 
 /* ============ ISO: isometric pixel-art home (stage 2) ============ */
 const ISOG=(()=>{
-const S={wrap:null,cv:null,ctx:null,ov:null,tools:null,bar:null,hint:null,hud:null,zoom:innerWidth<600?2:3,camX:0,camY:0,CW:0,CH:0,floorCv:null,sig:'',L:null,hkey:'',ents:{},bubs:{},t:0,lastNow:0,running:false,last:[0,0],build:null,full:false,wallsUp:false,lastIt:null,ptrs:new Map(),drag:false,pinch0:null,frames:0,seen:new Set(),ro:null,hudT:0,ghost:null,rect:null,sellArm:null};
+const S={wrap:null,cv:null,ctx:null,ov:null,tools:null,bar:null,hint:null,hud:null,zoom:innerWidth<1500?2:3,camX:0,camY:0,CW:0,CH:0,floorCv:null,sig:'',L:null,hkey:'',ents:{},bubs:{},t:0,lastNow:0,running:false,last:[0,0],build:null,full:false,wallsUp:false,lastIt:null,ptrs:new Map(),drag:false,pinch0:null,frames:0,seen:new Set(),ro:null,hudT:0,ghost:null,rect:null,sellArm:null};
 let C=null,XF=null,OX=0,OY=0,WW=0,WH=0,T=0;
 const isoH=s=>{s=String(s);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 function shade(hex,q){let n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>clamp(Math.round(v+(q<0?v*q:(255-v)*q)),0,255);return'#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -2476,7 +2485,12 @@ function render(){if(QUIET){needRender=true;return}const y=window.scrollY;const 
  if(state&&state.gameOver){app.append(renderGameOver());return}
  if(!state){app.append(renderCreate());return}
  if(!state.home){app.append(renderPickHome());return}
- app.append(renderHeader(),el('main',{},renderTab()),renderNav());window.scrollTo(0,y);requestAnimationFrame(updateLive)}
+ const mn=el('main',{},renderTab());app.append(renderHeader(),mn,renderNav());wideLayout(mn);window.scrollTo(0,y);requestAnimationFrame(updateLive)}
+const isWide=()=>innerWidth>=760;let WIDE_WAS=null;
+function wideLayout(mn){document.body.classList.toggle('wide',isWide());const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');if(!isWide())return;const iso=mn.querySelector('.isow');if(!iso)return;const page=mn.firstElementChild;if(!page)return;
+ const left=el('div',{class:'wl'});const right=el('div',{class:'wr'});const grid=el('div',{class:'wgrid'},left,right);iso.remove();left.append(iso);while(page.firstChild)right.append(page.firstChild);page.append(grid)}
+addEventListener('resize',()=>{const w=isWide();if(WIDE_WAS!==null&&w!==WIDE_WAS&&state&&state.home)render();WIDE_WAS=w});
+
 function needBars(s,compact){return el('div',{class:'needs'},NEEDS.map(([k,i,n])=>{const v=Math.round(s.needs[k]);const c=v>=60?'var(--acc)':v>=30?'var(--warn)':'var(--bad)';return el('div',{class:'need'},`${i} ${compact?'':n}`,el('span',{},v),el('div',{class:'bar'},el('i',{style:`width:${v}%;background:${c}`})))}))}
 function fmtLeft(m){m=Math.max(0,Math.ceil(m));return m<60?`${m}m`:`${Math.floor(m/60)}h ${m%60}m`}
 function busyBox(s){const b=s.busy;if(!b)return null;const pct=clamp((state.time-b.start)/b.mins*100,0,100);
