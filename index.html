@@ -1311,7 +1311,7 @@ function doWelcome(){const w=state.welcome;state.welcome=null;if(!state.home||st
  fams=shuffle(fams).slice(0,Math.random()<.5?1:2);const ppl=fams.flatMap(f=>f.members.filter(n=>stageIdx(n.age)>=3).slice(0,2));if(!ppl.length)return;
  state.family.forEach(s=>ppl.forEach(n=>{const r=rel(s,n.id);r.f=Math.max(r.f,0)+12}));famHome().forEach(s=>applyNeeds(s,{social:15,fun:5}));
  const gift=R(['a plate of cookies','a homemade pie','a basket of muffins','a potted plant']);if(gift==='a potted plant')state.inv.push({uid:uid(),id:'plant'});else addLeftovers(gift.replace(/^a (plate|basket) of |^a /,'').replace(/^./,c=>c.toUpperCase()),4,25);
- const m=`👋 Your new neighbors came to say hi! ${ppl.map(n=>`${n.name} ${n.last}`).join(', ')} stopped by with ${gift}.`;log(m);toast(m);news(w.wid,`👋 ${fams.map(famName).join(' and ')} welcomed the ${state.familyName} family to the neighborhood`)}
+ const names=ppl.map(n=>`${n.name} ${n.last}`).join(' & ');let m;if(famHome().length&&!isHotel()){state.guests={ids:ppl.map(n=>n.id),at:state.time,until:state.time+120,why:'welcome'};m=`🔔 Ding-dong! Your new neighbors ${names} are at the door with ${gift}. They'll hang out for a couple of hours — tap them to chat!`}else m=`👋 Your new neighbors ${names} stopped by while nobody was home and left ${gift} on the doorstep.`;log(m);toast(m);news(w.wid,`👋 ${fams.map(famName).join(' and ')} welcomed the ${state.familyName} family to the neighborhood`)}
 
 /* ============ autonomy ============ */
 function autonomyEntry(){const m=state.autonomy||'others';const L={full:'Everyone — including the sim you control',others:"Only sims you're not controlling",off:'Off — nobody acts on their own'};return{icon:'🤖',label:'Autonomy',sub:L[m],right:'›',onClick:()=>pushMenu('Autonomy',()=>[el('div',{class:'card mut'},'Autonomy lets sims take care of their own needs and go to work or school by themselves.'),...Object.entries(L).map(([k,v])=>({icon:k==='full'?'🤖':k==='others'?'👥':'⛔',label:v,right:m===k?'✓':'',onClick:()=>{state.autonomy=k;save();refreshSheet();render()}}))])}}
@@ -1873,7 +1873,7 @@ function drawPet(e,x,y,pose){const o=e.o;const sp=o.sp;const cs=PETC[sp]||PETC.d
 
 /* ---------- entities ---------- */
 function entList(h){if(h.venue||h.visit)return placeEnts(h);const out=[];state.family.filter(atHouse).forEach(s=>out.push({id:s.id,kind:'sim',o:s}));
- if(!isHotel()){(state.roommates||[]).filter(n=>{try{return npcStatus(n)==='home'}catch(e){return false}}).forEach(n=>out.push({id:n.id,kind:'rm',o:n}));if(!isAwayHome())(state.pets||[]).forEach(pt=>out.push({id:pt.id,kind:'pet',o:pt}))}return out}
+ if(!isHotel()){(state.roommates||[]).filter(n=>{try{return npcStatus(n)==='home'}catch(e){return false}}).forEach(n=>out.push({id:n.id,kind:'rm',o:n}));if(!isAwayHome())(state.pets||[]).forEach(pt=>out.push({id:pt.id,kind:'pet',o:pt}));if(h===state.home&&typeof guestList==='function')guestList().forEach(n=>out.push({id:n.id,kind:'npc',o:n,guest:1}))}return out}
 function walkable(L,x,y,goal){if(x<0||y<0||x>=L.W||y>=L.H)return false;const o=L.occ[x+','+y];if(o){return!!(goal&&goal[0]===x&&goal[1]===y)}return true}
 function findPath(L,sx,sy,gx,gy){if(sx===gx&&sy===gy)return[];const key=(x,y)=>x+','+y;const open=[[sx,sy]];const came={},g={[key(sx,sy)]:0};const hh=(x,y)=>Math.abs(x-gx)+Math.abs(y-gy);const f={[key(sx,sy)]:hh(sx,sy)};const goal=[gx,gy];let n=0;const inOpen=new Set([key(sx,sy)]);
  while(open.length&&n++<3500){let bi=0;for(let i=1;i<open.length;i++)if(f[key(...open[i])]<f[key(...open[bi])])bi=i;const cur=open.splice(bi,1)[0];inOpen.delete(key(...cur));if(cur[0]===gx&&cur[1]===gy){const path=[cur];let k=key(...cur);while(came[k]){path.unshift(came[k]);k=key(...came[k])}return path.slice(1)}
@@ -1900,7 +1900,7 @@ function desire(L,ent,now){const o=ent.o;const h=dayH();
    if(tg)return{e:tg,label:b.label};return null}
   if(o._isoV&&o._isoV.until>state.time){const tg=byType(L,o._isoV.types,ent);if(tg)return{e:tg,label:o._isoV.label}}
   return null}
- if(ent.kind==='npc')return npcDesire(L,ent);
+ if(ent.kind==='npc'){if(ent.guest&&guestsLeaving()&&L.frontOut)return{exit:1};return npcDesire(L,ent)}
  if(ent.kind==='rm'){if((h>=23||h<7)&&o.roomId){const tg=L.items.find(e=>typ(e.it)==='bed'&&e.q.id===o.roomId);if(tg)return{e:tg,label:'Sleep'}}return null}
  if(ent.kind==='pet'){const tg=L.items.filter(e=>typ(e.it)==='petbed');const mine=tg[(state.pets||[]).indexOf(o)%Math.max(1,tg.length)];if(o.sp==='hamster'||o.sp==='parrot')return mine?{e:mine,pose:'cage'}:{stay:1};if((h>=22||h<6)&&mine)return{e:mine,pose:'sleep'};return null}
  return null}
@@ -1916,7 +1916,7 @@ function spawn(L,ent,atDoor){const o=ent.o;let t=null;if(atDoor&&L.frontOut&&!L.
  if(!t){let q=null;if(ent.kind==='rm'&&o.roomId)q=L.byId[o.roomId];if(!q)q=L.rooms.find(r=>r.r.type==='living')||L.rooms.find(r=>!r.yard)||L.rooms[0];t=q?randFree(L,q):null}
  if(!t)t=L.frontOut?L.frontOut.slice():[1,1];Object.assign(ent,{fx:t[0]+.5,fy:t[1]+.5,path:[],dir:{front:true,flip:false},walkT:0,idle:Math.random()*2,use:null,hold:0});return ent}
 function update(L,dt){const sp=state.speed?Math.min(2.4,1+Math.log2(state.speed)*.3):0;const list=entList(L.h);const now=performance.now();const ids=new Set();
- list.forEach(x=>{ids.add(x.id);let e=S.ents[x.id];if(!e){e=S.ents[x.id]=spawn(L,{id:x.id,kind:x.kind,o:x.o},S.frames>20&&x.kind!=='pet'&&!S.seen.has(x.id))}e.o=x.o;e.kind=x.kind});
+ list.forEach(x=>{ids.add(x.id);let e=S.ents[x.id];if(!e){e=S.ents[x.id]=spawn(L,{id:x.id,kind:x.kind,o:x.o},(S.frames>20||x.guest)&&x.kind!=='pet'&&!S.seen.has(x.id))}e.o=x.o;e.kind=x.kind;e.guest=x.guest});
  for(const id in S.ents)if(!ids.has(id))delete S.ents[id];S.seen=ids;
  const ents=S.ents;
  Object.values(ents).forEach(ent=>{if(sp>0)stepPos(ent,dt*sp);
@@ -1988,6 +1988,7 @@ function overlayUpdate(L){const[ox,oy]=S.last;const Z=S.zoom;const seen=new Set(
   if(ent.kind==='sim'){if(o.busy)b=/^(Sleep|Nap)/.test(o.busy.label)?'💤':(o.busy.icon||'⏳');else if(o.sick)b=(ILL[o.sick.id]||{}).i||'🤒';else{const low=NEEDS.find(([k])=>o.needs[k]<20);if(low)b=low[1]+'❗'}}
   else if(ent.kind==='pet'){if(u&&u.pose==='sleep'&&u.arr)b='💤';else{try{if(petNeeds(o).some(([k])=>o.needs[k]<25))b='❗'}catch(e){}}}
   else if(u&&u.arr&&u.pose==='lie')b='💤';
+  if(ent.guest&&state.guests){if(state.time-state.guests.at<20)b='👋';else if(guestsLeaving())b='👋'}
   if(b&&!S.build)place('b'+ent.id,X,Y-2,b,'ibub');
   if(ent.kind!=='pet'&&!(u&&u.arr&&['lie','hide','crib'].includes(u.pose))){const[nx,ny]=p(ent.fx,ent.fy);place('t'+ent.id,(nx+ox)*Z,(ny+oy+1)*Z,o.name,'itag'+(ent.id===state.activeId?' me':ent.kind==='rm'?' rm':ent.kind==='npc'?' npc':''))}});
  for(const k in S.bubs){const n=S.bubs[k];n.style.display=seen.has(k)?'':'none'}}
@@ -2457,6 +2458,18 @@ function renderVisit(fid){const f=state.worlds[state.world].fams.find(x=>x.id===
   placeView()==='iso'?ISOG.visitBlock(fid):null,
   el('div',{class:'sec'},'Things to do'),...buildList(acts),
   el('div',{class:'sec'},'People here'),el('div',{class:'card',style:'padding:2px 12px'},ppl.length?ppl.map(n=>rowNode({icon:avatar(n),label:`${n.name} ${n.last}`,sub:personSub(n,s),right:'💬',onClick:()=>pushMenu(n.name,talkMenu(n.id))})):el('div',{class:'mut',style:'padding:10px 0'},'Everyone stepped out.')))}
+
+
+/* ============ house guests ============ */
+function guestList(){const g=state.guests;if(!g)return[];return g.ids.map(id=>allNpcs().find(n=>n.id===id)).filter(Boolean)}
+const guestsLeaving=()=>!!(state.guests&&state.time>=state.guests.until);
+{const _ns=npcStatus;npcStatus=function(n){const g=state.guests;if(g&&g.ids.includes(n.id)&&state.time<g.until+20)return'guest';return _ns(n)}}
+{const _oh=onHour;onHour=function(){_oh();const g=state.guests;if(g&&(state.time>=g.until+20||!famHome().length||state.homeWorld!==state.world)){const ppl=guestList();state.guests=null;if(ppl.length){const m=`👋 ${ppl.map(n=>n.name).join(' & ')} headed back home`;log(m);toast(m)}}}}
+function sendGuestsHome(){if(!state.guests)return;state.guests.until=Math.min(state.guests.until,state.time);toast('👋 You walked your guests to the door');save();render()}
+{const _hb=homeBanners;homeBanners=function(){const out=_hb();const ppl=guestList();if(!ppl.length||isHotel())return out;const s=active();
+ out.unshift(el('div',{class:'card'},el('div',{style:'font-weight:900'},guestsLeaving()?'👋 Your guests are heading out':'🏡 Guests over'),el('div',{class:'mut',style:'margin-bottom:4px'},ppl.map(n=>`${avatar(n)} ${n.name} ${n.last}`).join(' · ')),
+  ...ppl.map(n=>rowNode({icon:avatar(n),label:`Talk to ${n.name}`,sub:personSub(n,s),right:'💬',onClick:()=>pushMenu(n.name,talkMenu(n.id))})),
+  guestsLeaving()?null:rowNode({icon:'🚪',label:'Say goodbye',sub:'Walk them to the door',right:'›',onClick:sendGuestsHome})));return out}}
 
 /* ============ rendering ============ */
 function render(){if(QUIET){needRender=true;return}const y=window.scrollY;const app=$('#app');app.innerHTML='';
